@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slayt Takip</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root{--ink:#17233b;--muted:#75829a;--line:#e8edf5;--canvas:#f5f7fb;--navy:#17243d;--blue:#4361ee;--blue-soft:#eef1ff;--green:#1c9b70}
+    *{box-sizing:border-box} body{background:var(--canvas);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}
+    .shell{min-height:100vh}.sidebar{width:246px;position:fixed;inset:0 auto 0 0;background:var(--navy);color:#d6deed;padding:25px 16px;z-index:10;display:flex;flex-direction:column}
+    .brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;font-size:17px;padding:0 12px 30px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#6782ff,#3d5be8);display:grid;place-items:center;color:white;font-size:19px;box-shadow:0 7px 20px #101b33}
+    .nav-caption{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#8794ad;padding:0 13px 9px}.side-link{color:#b9c4d8;padding:11px 13px;border-radius:10px;text-decoration:none;display:flex;align-items:center;gap:12px;margin:2px 0}.side-link.active{background:#2b3a58;color:#fff}.side-link i{font-size:17px;width:19px}.side-foot{margin-top:auto;background:#202f4a;padding:14px;border-radius:12px;color:#d8e0ef;font-size:12px}.pulse{width:8px;height:8px;background:#45d29c;border-radius:50%;display:inline-block;margin-right:6px;box-shadow:0 0 0 4px #45d29c25}
+    .main{margin-left:246px;padding:28px 34px 36px;max-width:1700px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}.eyebrow{font-size:12px;color:var(--muted);margin-bottom:5px}.title{font-size:25px;font-weight:700;letter-spacing:-.035em;margin:0}.top-actions{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e9edff;color:#3f58cf;font-weight:700}
+    .btn{border-radius:9px;font-weight:600;font-size:13px;padding:9px 14px}.btn-primary{background:var(--blue);border-color:var(--blue);box-shadow:0 5px 12px #4361ee29}.btn-outline-secondary{border-color:#dce3ee;color:#475570;background:white}.btn-light{background:white;border:1px solid var(--line);color:#34435f}
+    .hero{background:linear-gradient(110deg,#253d82,#4665e8);border-radius:16px;padding:21px 24px;color:white;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;box-shadow:0 12px 24px #273f8d1b}.hero h2{font-size:18px;font-weight:700;margin:0 0 5px}.hero p{font-size:12px;margin:0;color:#dce4ff}.hero .btn{background:white;color:#304fc7;border:0}
+    .stat-card,.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 15px #1d2c4808}.stat-card{padding:17px 18px;height:100%}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px}.icon-blue{background:#edf0ff;color:#4961e5}.icon-green{background:#e8f8f1;color:#1b9a6c}.icon-orange{background:#fff3e6;color:#d8872b}.stat-num{font-size:25px;font-weight:700;letter-spacing:-.04em;margin-top:10px}.stat-note{font-size:11px;color:var(--muted);margin-top:1px}.next-scan-time{font-size:14px;font-weight:500;color:#9aa5b7;letter-spacing:-.02em}.next-scan-caption{font-size:10px;color:#aab3c2;margin-top:2px}
+    .panel{margin-top:20px;overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-title{font-size:15px;font-weight:700;margin:0}.panel-sub{color:var(--muted);font-size:11px;margin-top:4px}.searchbox{position:relative;width:min(270px,100%)}.searchbox i{position:absolute;left:12px;top:10px;color:#98a4b7}.searchbox input{padding-left:34px;border:1px solid var(--line);border-radius:9px;font-size:12px;height:36px}.table-responsive{min-height:220px}.table{margin:0}.table thead th{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#8995aa;font-weight:600;background:#fbfcfe;border-bottom:1px solid var(--line);padding:12px 16px;white-space:nowrap}.table tbody td{padding:13px 16px;border-color:#f0f2f7;vertical-align:middle;font-size:12px}.table tbody tr:hover{background:#fafbff}.drag-handle{color:#b2bdcd;cursor:grab}.person{display:flex;align-items:center;gap:10px;min-width:170px}.person-icon{width:33px;height:33px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:12px}.p1{background:#fff0ec;color:#df705b}.p2{background:#eaf5ff;color:#397ab5}.p3{background:#f5edff;color:#8a56c2}.p4{background:#e9f8f1;color:#21835e}.person strong{font-size:12px;display:block}.person small{font-size:10px;color:var(--muted)}.path{color:#6f7d94;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.target{font-size:11px;font-weight:600;background:#f1f4fa;border-radius:6px;padding:5px 8px;color:#50607b;white-space:nowrap}.count{font-weight:700;color:#283651}.row-actions .btn{padding:5px 8px;color:#75829a}.panel-foot{padding:13px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.log-entry{display:flex;gap:12px;align-items:flex-start;padding:11px 20px;border-bottom:1px solid #f0f2f7;font-size:11px}.log-entry:last-child{border:0}.log-time{color:#98a3b5;white-space:nowrap}.log-ok{color:#178d65}.log-path{color:#66758e;word-break:break-all;margin-top:2px}.log-result{font-weight:600;color:#43516a}.demo-badge{font-size:10px;background:#fff3d6;color:#946614;border-radius:30px;padding:5px 9px;font-weight:700;letter-spacing:.02em}.toast-container{z-index:20}
+    @media(max-width:1050px){.sidebar{width:76px;padding:22px 10px}.brand{padding:0 9px 28px}.brand-name,.nav-caption,.side-link span,.side-foot{display:none}.side-link{justify-content:center;padding:12px}.main{margin-left:76px;padding:24px}}
+    @media(max-width:650px){.sidebar{display:none}.main{margin:0;padding:18px 14px}.topbar{align-items:flex-start;gap:12px}.top-actions .hide-mobile{display:none}.title{font-size:21px}.hero{padding:18px;gap:12px}.hero .btn{white-space:nowrap}.panel-head{align-items:flex-start;flex-direction:column}.searchbox{width:100%}.table thead th,.table tbody td{padding:10px}.path{max-width:155px}.top-actions{gap:6px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark"><i class="bi bi-file-earmark-slides"></i></span><span class="brand-name">Slayt Takip</span></div>
+    <div class="nav-caption">Çalışma alanı</div>
+    <a class="side-link active" href="#"><i class="bi bi-grid-1x2-fill"></i><span>Genel görünüm</span></a>
+    <a class="side-link" href="#mappings"><i class="bi bi-folder2-open"></i><span>Klasör eşleştirmeleri</span></a>
+    <a class="side-link" href="#activity"><i class="bi bi-clock-history"></i><span>Tarama geçmişi</span></a>
+    <div class="nav-caption mt-4">Ayarlar</div>
+    <a class="side-link" href="#" onclick="openSettings();return false"><i class="bi bi-link-45deg"></i><span>Google bağlantısı</span></a>
+    <div class="side-foot"><span class="pulse"></span><strong>Mac uygulaması açık</strong><div class="mt-2 text-white-50">Tarama aralığı menü çubuğundaki PPTX menüsünde</div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">Çalışma alanı / Genel görünüm</div><h1 class="title">Slayt Takip</h1></div>
+      <div class="top-actions"><span class="demo-badge" id="connectionBadge">ÖRNEK VERİ</span><button class="btn btn-outline-secondary hide-mobile" onclick="openSettings()"><i class="bi bi-gear me-1"></i>Ayarlar</button><div class="avatar">U</div></div>
+    </header>
+    <section class="hero">
+      <div><h2>Klasör ve E-Tablo yönetimi</h2><p>Slayt eşleştirmelerini görüntüle, tara ve Google E-Tablolar’a aktar.</p></div>
+      <button class="btn" onclick="runScan()"><i class="bi bi-arrow-repeat me-1"></i>Şimdi tara</button>
+    </section>
+    <section class="row g-3">
+      <div class="col-12 col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-top"><span>Eşleştirme</span><span class="stat-icon icon-blue"><i class="bi bi-diagram-3"></i></span></div><div class="stat-num">4</div><div class="stat-note">Kayıtlı klasör</div></div></div>
+      <div class="col-12 col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-top"><span>Toplam Slayt</span><span class="stat-icon icon-green"><i class="bi bi-file-earmark-slides"></i></span></div><div class="stat-num">128</div><div class="stat-note">Son taramada bulunan</div></div></div>
+      <div class="col-12 col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-top"><span>Tarama saatleri</span><span class="stat-icon icon-orange"><i class="bi bi-clock"></i></span></div><div class="stat-num" id="scanTimes" style="font-size:22px">— <span class="next-scan-time">→ —</span></div><div class="stat-note" id="lastScanDate">27 Kasım 2026</div></div></div>
+      <div class="col-12 col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-top"><span>Durum</span><span class="stat-icon icon-green"><i class="bi bi-check2-circle"></i></span></div><div class="stat-num" style="font-size:21px;color:var(--green)">Bağlı</div><div class="stat-note">Google E-Tablolar hazır</div></div></div>
+    </section>
+    <section class="panel" id="mappings">
+      <div class="panel-head"><div><h2 class="panel-title">Klasör eşleştirmeleri</h2><div class="panel-sub">Sürükleyerek sırala · Bir satır seçip düzenle</div></div><div class="d-flex gap-2 flex-wrap"><div class="searchbox"><i class="bi bi-search"></i><input id="search" class="form-control" placeholder="Hoca veya klasör ara…"></div><button class="btn btn-light" onclick="document.getElementById('importFile').click()"><i class="bi bi-upload me-1"></i>İçe aktar</button><button class="btn btn-light" onclick="exportList()"><i class="bi bi-download me-1"></i>Dışa aktar</button><button class="btn btn-primary" onclick="openEditor()"><i class="bi bi-plus-lg me-1"></i>Eşleştirme</button></div></div>
+      <input id="importFile" type="file" accept=".json,application/json" hidden onchange="importList(this)">
+      <div class="table-responsive"><table class="table align-middle"><thead><tr><th style="width:34px"></th><th>Eşleştirme</th><th>Taranacak klasör</th><th>Hedef hücre</th><th>Slayt</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="panel-foot"><span id="rowCount">4 eşleştirme</span><span>Sayım tarama başlatıldığında yenilenir <i class="bi bi-arrow-repeat ms-1"></i></span></div>
+    </section>
+    <section class="panel" id="scanResults" hidden>
+      <div class="panel-head"><h2 class="panel-title">Son tarama sonuçları</h2><span id="scanSummary" role="status"></span></div>
+      <ul id="scanResultList" class="list-group list-group-flush"></ul>
+    </section>
+    <section class="panel" id="activity">
+      <div class="panel-head"><div><h2 class="panel-title">Son tarama günlüğü</h2><div class="panel-sub">Sayılan dosyalar ve güncelleme durumu</div></div><div class="d-flex gap-2"><button class="btn btn-light" onclick="openLogs()"><i class="bi bi-journal-text me-1"></i>Günlüğü aç</button><button class="btn btn-outline-danger" onclick="clearLogs()"><i class="bi bi-trash3 me-1"></i>Günlüğü temizle</button></div></div>
+      <div id="logs">
+        <div class="log-entry"><span class="log-ok"><i class="bi bi-check-circle-fill"></i></span><div class="flex-grow-1"><div class="d-flex justify-content-between gap-2"><span class="log-result">Sinem Matematik · Slayt Takip!D15 güncellendi</span><span class="log-time">15:00</span></div><div class="log-path">SAYILDI: …/11. Sınıf Matematik/2-Fonksiyonlar/Konu Anlatımı.Slayt</div></div><strong>1 Slayt</strong></div>
+        <div class="log-entry"><span class="log-ok"><i class="bi bi-check-circle-fill"></i></span><div class="flex-grow-1"><div class="d-flex justify-content-between gap-2"><span class="log-result">Mete Biyoloji Test · Slayt Takip!D8 güncellendi</span><span class="log-time">15:00</span></div><div class="log-path">SAYILDI: …/Liseler/Sinyal/TYT Biyoloji/Deneme 4.Slayt</div></div><strong>1 Slayt</strong></div>
+      </div>
+    </section>
+    <div class="text-center text-secondary small mt-4">Slayt Takip · Mac</div>
+  </main>
+</div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="toast" class="toast border-0 shadow" role="alert"><div class="d-flex"><div class="toast-body" id="toastText">Bilgi</div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button></div></div></div>
+<div class="modal fade" id="editModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 shadow rounded-4"><div class="modal-header border-0 pb-0"><div><h5 class="modal-title fw-bold">Eşleştirme</h5><div class="text-secondary small">Klasör ve hücre bilgilerini düzenle</div></div><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input id="editIndex" type="hidden"><label class="form-label small fw-semibold">Eşleştirme adı</label><input id="editLabel" class="form-control mb-3" placeholder="Ör. Mete Biyoloji Test"><label class="form-label small fw-semibold">Klasör yolu</label><div class="input-group mb-3"><input id="editFolder" class="form-control" placeholder="Klasör seç"><button class="btn btn-outline-secondary" onclick="chooseFolder()"><i class="bi bi-folder2-open"></i></button></div><label class="form-label small fw-semibold">E-Tablo sekmesi</label><input id="editSheet" class="form-control mb-3" value="Slayt Takip"><label class="form-label small fw-semibold">Hedef hücre</label><input id="editCell" class="form-control" placeholder="Ör. C8"></div><div class="modal-footer border-0"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">İptal</button><button class="btn btn-primary" onclick="saveEditor()">Kaydet</button></div></div></div></div>
+
+<div class="modal fade" id="settingsModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 shadow rounded-4"><div class="modal-header border-0"><h5 class="modal-title fw-bold">Google bağlantısı</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><label class="form-label small fw-semibold">Apps Script /exec adresi</label><input id="endpoint" class="form-control mb-3" placeholder="https://script.google.com/macros/s/.../exec"><div class="d-flex align-items-center gap-2"><button class="btn btn-outline-secondary" onclick="host('editToken')">API anahtarını gir</button><span id="tokenState" class="text-secondary small"></span></div></div><div class="modal-footer border-0"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Kapat</button><button class="btn btn-primary" onclick="saveSettings()">Ayarları kaydet</button></div></div></div></div>
+<div class="modal fade" id="logsModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-xl"><div class="modal-content border-0 shadow rounded-4"><div class="modal-header"><h5 class="modal-title fw-bold">Tarama günlüğü</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><pre id="logText" class="bg-light rounded-3 p-3 small mb-0" style="max-height:60vh;overflow:auto;white-space:pre-wrap">Henüz tarama kaydı yok.</pre></div></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script>
+let mappings=[
+ {label:'Sinem Matematik',folder:'C:/Users/Public/Yedek/Sunular/Liseler/11. Sınıf Matematik',sheet:'Slayt Takip',cell:'D15',count:38,style:'p1'},
+ {label:'Mete Biyoloji Test',folder:'/Volumes/sunularr/Liseler/Sinyal/TYT Biyoloji',sheet:'Slayt Takip',cell:'D8',count:24,style:'p2'},
+ {label:'Eda Biyoloji',folder:'/Volumes/sunularr/Liseler/9. Sınıf Biyoloji',sheet:'Slayt Takip',cell:'C3',count:31,style:'p3'},
+ {label:'Figen Tarih',folder:'/Volumes/sunularr/Liseler/11. Sınıf Tarih',sheet:'Slayt Takip',cell:'C5',count:35,style:'p4'}
+];
+function render(){let q=document.getElementById('search').value.toLocaleLowerCase('tr');let filtered=mappings.map((m,i)=>({...m,_i:i})).filter(m=>(m.label+' '+m.folder).toLocaleLowerCase('tr').includes(q));document.getElementById('rows').innerHTML=filtered.map(m=>`<tr draggable="true" data-index="${m._i}" ondragstart="dragStart(event)" ondragover="event.preventDefault()" ondrop="dropRow(event)"><td><i class="bi bi-grip-vertical drag-handle"></i></td><td><div class="person"><span class="person-icon ${m.style||'p1'}">${esc(m.label.split(' ').map(x=>x[0]).slice(0,2).join(''))}</span><span><strong>${esc(m.label)}</strong><small>${esc(m.sheet)}</small></span></div></td><td><div class="path" title="${esc(m.folder)}">${esc(m.folder)}</div></td><td><span class="target">${esc(m.sheet)}!${esc(m.cell)}</span></td><td class="count">${m.count??'—'}</td><td class="row-actions"><button class="btn" title="Tara" onclick="runScan(${m._i})"><i class="bi bi-arrow-repeat"></i></button><button class="btn" title="Düzenle" onclick="openEditor(${m._i})"><i class="bi bi-pencil"></i></button><button class="btn" title="Sil" onclick="removeMapping(${m._i})"><i class="bi bi-trash3"></i></button></td></tr>`).join('');document.getElementById('rowCount').textContent=`${mappings.length} eşleştirme`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toastMessage(msg){document.getElementById('toastText').textContent=msg;bootstrap.Toast.getOrCreateInstance(document.getElementById('toast')).show()}
+const hasHost=!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.host);if(hasHost){mappings=[];document.getElementById('logs').innerHTML='<div class="p-4 text-secondary small">Henüz tarama kaydı yok.</div>';document.getElementById('connectionBadge').textContent='BAĞLANIYOR…'}function host(action,data={}){if(hasHost)window.webkit.messageHandlers.host.postMessage({action,...data})}
+function showToast(msg){toastMessage(msg)}
+function formatScanDate(date){
+    if(!(date instanceof Date) || Number.isNaN(date.getTime())) return '';
+    return new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',year:'numeric'}).format(date);
+}
+function dateFromLogEntry(line){
+    const stamp = line.match(/^\[([^\]]+)\]/)?.[1];
+    if(!stamp) return null;
+    // ISO tarih (2026-11-26) veya gun.ay.yil (26.11.2026) bicimlerini destekle.
+    let match = stamp.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if(match) return new Date(+match[1], +match[2]-1, +match[3]);
+    match = stamp.match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/);
+    if(match) return new Date(+match[3], +match[2]-1, +match[1]);
+    const parsed = new Date(stamp);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+function openEditor(i=null){document.getElementById('editIndex').value=i??'';let m=i===null?{label:'',folder:'',sheet:'Slayt Takip',cell:''}:mappings[i];for(let k of ['label','folder','sheet','cell'])document.getElementById('edit'+k[0].toUpperCase()+k.slice(1)).value=m[k]??'';bootstrap.Modal.getOrCreateInstance(document.getElementById('editModal')).show()}
+function saveEditor(){let i=document.getElementById('editIndex').value;let m={label:document.getElementById('editLabel').value.trim(),folder:document.getElementById('editFolder').value.trim(),sheet:document.getElementById('editSheet').value.trim()||'Slayt Takip',cell:document.getElementById('editCell').value.trim().toUpperCase(),count:i===''?'—':mappings[+i].count,style:i===''?'p1':mappings[+i].style};if(!m.label||!m.folder||!/^\$?[A-Z]{1,3}\$?[1-9][0-9]*$/.test(m.cell)){showToast('Ad ve klasör yolunu doldur. Hedefe C8 gibi tek bir hücre gir.');return}if(hasHost){host('saveMapping',{index:i===''?null:+i,mapping:m});bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();return}if(i==='')mappings.push(m);else mappings[+i]=m;render();bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();showToast('Önizleme listesi güncellendi.')}
+function removeMapping(i){if(hasHost){host('removeMapping',{index:i});return}mappings.splice(i,1);render();showToast('Listeden kaldırıldı.')}
+function clearLogs(){if(hasHost){host('clearLog');return}if(confirm('Tarama günlüğündeki kayıtlar temizlensin mi?')){document.getElementById('logs').innerHTML='<div class="p-4 text-secondary small">Günlük temizlendi.</div>';showToast('Tarama günlüğü temizlendi.')}}
+function exportList(){if(hasHost){host('exportMappings');return}let bundle={format:'PPTXSayaciMappings',version:1,mappings:mappings.map(({label,folder,sheet,cell})=>({label,folder,sheet,cell}))};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'}));a.download='PPTX_Sayaci_Eslestirmeleri.json';a.click();URL.revokeObjectURL(a.href)}
+function importList(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let b=JSON.parse(r.result);if(!Array.isArray(b.mappings))throw new Error('Liste bulunamadı');if(hasHost){host('importMappings',{mappings:b.mappings});input.value='';return}mappings=b.mappings.map(m=>({...m,count:'—',style:'p1'}));render();showToast('Önizleme listesi içe aktarıldı.')}catch(e){showToast('JSON listesi okunamadı.')}input.value=''};r.readAsText(f)}
+let dragIndex=null;function dragStart(e){dragIndex=+e.currentTarget.dataset.index;e.dataTransfer.effectAllowed='move'}function dropRow(e){e.preventDefault();let target=+e.currentTarget.dataset.index;if(dragIndex===null||dragIndex===target)return;let [m]=mappings.splice(dragIndex,1);mappings.splice(target,0,m);dragIndex=null;render();if(hasHost)host('reorder',{mappings:mappings.map(({label,folder,sheet,cell})=>({label,folder,sheet,cell}))})}
+let savedEndpoint='';
+function openSettings(){document.getElementById('endpoint').value=savedEndpoint;bootstrap.Modal.getOrCreateInstance(document.getElementById('settingsModal')).show()}
+function saveSettings(){host('saveSettings',{endpoint:document.getElementById('endpoint').value})}
+window.settingsSaved = function () {
+    bootstrap.Modal.getInstance(document.getElementById('settingsModal'))?.hide();
+    showToast('Ayarlar kaydedildi.');
+};
+function chooseFolder(){if(hasHost)host('chooseFolder');else document.getElementById('editFolder').focus()}
+function runScan(index=null){if(hasHost){host('scan',{index});return}showToast('Önizlemede gerçek tarama bağlı değil.')}
+function openLogs(){if(hasHost){host('showLog');return}bootstrap.Modal.getOrCreateInstance(document.getElementById('logsModal')).show()}
+window.receiveState = function (s) {
+    savedEndpoint = s.endpoint || '';
+    document.getElementById('tokenState').textContent = s.hasToken ? 'Anahtar Zinciri’nde kayıtlı' : 'Anahtar gerekli';
+    const lines = (s.log || '').trim().split('\n').filter(Boolean);
+    const entries = lines.filter(line => /^\[.*?\] /.test(line));
+    const counts = new Map();
+    for (const line of entries) {
+        const match = line.match(/\] (.*? -> .*?!.*?): (\d+) PPTX$/);
+        if (match) counts.set(match[1], Number(match[2]));
+    }
+    mappings = (s.mappings || []).map((m,i) => ({
+        ...m, count: counts.get(m.label+' -> '+m.sheet+'!'+m.cell) ?? '—', style: ['p1','p2','p3','p4'][i%4]
+    }));
+    const stats = document.querySelectorAll('.stat-num');
+    stats[0].textContent = mappings.length;
+    stats[1].textContent = mappings.reduce((sum,m) => sum + (typeof m.count === 'number' ? m.count : 0), 0);
+    const lastEntry = entries[entries.length - 1] || '';
+    const lastTime = (lastEntry.match(/(\d{1,2}:\d{2})/) || [])[1] || '—';
+    const nextDate = s.nextScanAt ? new Date(s.nextScanAt) : null;
+    const nextTime = nextDate && !Number.isNaN(nextDate.getTime())
+        ? new Intl.DateTimeFormat('tr-TR',{hour:'2-digit',minute:'2-digit',hour12:false}).format(nextDate)
+        : '—';
+    document.getElementById('scanTimes').innerHTML = `${esc(lastTime)} <span class="next-scan-time">→ ${esc(nextTime)}</span>`;
+    document.getElementById('lastScanDate').textContent = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+    const configured = s.endpoint && s.hasToken;
+    stats[3].textContent = configured ? 'Hazır' : 'Kurulum';
+    document.getElementById('connectionBadge').textContent = configured ? 'BAĞLANTI HAZIR' : 'AYAR GEREKİYOR';
+    render();
+    document.getElementById('logText').textContent = s.log || 'Henüz tarama kaydı yok.';
+    document.getElementById('logs').innerHTML = entries.length
+        ? entries.slice(-4).reverse().map(line => '<div class="log-entry"><div class="log-path">'+esc(line)+'</div></div>').join('')
+        : '<div class="p-4 text-secondary small">'+esc(s.log || 'Henüz tarama kaydı yok.')+'</div>';
+    window.setScanning(!!s.scanning);
+};
+window.receiveResults = function (report) {
+    document.getElementById('scanSummary').textContent = report.summary;
+    // Sonraki tarama saati receiveState verisinden guncellenir.
+    const list = document.getElementById('scanResultList');
+    list.replaceChildren(...report.results.map(result => {
+        const row = document.createElement('li');
+        row.className = 'list-group-item';
+        row.textContent = result;
+        return row;
+    }));
+    document.getElementById('scanResults').hidden = false;
+    showToast(report.summary);
+};
+window.setFolderPath=function(path){document.getElementById('editFolder').value=path}
+window.receiveLog=function(text){document.getElementById('logText').textContent=text||'Henüz tarama kaydı yok.';bootstrap.Modal.getOrCreateInstance(document.getElementById('logsModal')).show()}
+window.setScanning=function(v){let b=document.querySelector('.hero .btn');if(b){b.disabled=v;b.innerHTML=v?'<span class="spinner-border spinner-border-sm me-2"></span>Taranıyor…':'<i class="bi bi-arrow-repeat me-1"></i>Şimdi tara'}}
+window.showToast=toastMessage
+document.getElementById('search').addEventListener('input',render);render();if(hasHost)host('ready');
+</script>
+</body>
+</html>
