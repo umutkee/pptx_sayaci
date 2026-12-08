@@ -45,3 +45,6 @@ Tarama elle veya belirlenen aralıklarla çalıştırılabilir. Bir sonuç bekle
 | Google E-Tablolar bağlantısı | [GoogleAppsScript.gs](GoogleAppsScript.gs) | Gelen isteğin doğrulanması ve hedef hücrenin güncellenmesi |
 
 **Lisans:** [The Unlicense](LICENSE)
+
+<img width="1916" height="913" alt="Ekran Resmi 2026-12-08 17 21 43" src="https://github.com/user-attachments/assets/2f6e82dd-f695-4c7e-b784-bffd2bc404a4" />
+<img width="693" height="759" alt="Ekran Resmi 2026-12-08 17 22 10" src="https://github.com/user-attachments/assets/6308dfa9-4902-47e3-a24b-8317cd63f2ed" />
